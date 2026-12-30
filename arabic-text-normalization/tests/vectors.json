@@ -1,0 +1,42 @@
+{
+  "description": "Golden input/output pairs for arabic-text-normalization. Language-agnostic: any port must reproduce these exactly. Each case: input, expected, preset, and optional kwargs (rule overrides / dagger_alef mode).",
+  "cases": [
+    {"name": "tashkeel_basic", "preset": "light", "input": "كَتَبَ", "expected": "كتب"},
+    {"name": "tashkeel_shadda_sukun", "preset": "light", "input": "مُدَرِّسٌ", "expected": "مدرس"},
+    {"name": "tatweel", "preset": "light", "input": "كتـــاب", "expected": "كتاب"},
+    {"name": "presentation_forms", "preset": "light", "input": "ﻛﺘﺎﺏ", "expected": "كتاب"},
+    {"name": "lam_alef_ligature", "preset": "light", "input": "ﻻ", "expected": "لا"},
+    {"name": "allah_ligature", "preset": "light", "input": "ﷲ", "expected": "الله"},
+    {"name": "bidi_and_zero_width", "preset": "light", "input": "\u200fكتا\u200bب\u200e", "expected": "كتاب"},
+    {"name": "bom_stripped", "preset": "light", "input": "\ufeffكتاب", "expected": "كتاب"},
+    {"name": "dagger_alef_default_strip", "preset": "light", "input": "رحمٰن", "expected": "رحمن"},
+    {"name": "dagger_alef_to_alef", "preset": "light", "kwargs": {"dagger_alef": "to_alef"}, "input": "رحمٰن", "expected": "رحمان"},
+    {"name": "quranic_waqf_mark", "preset": "light", "input": "العالمين\u06da", "expected": "العالمين"},
+    {"name": "decomposed_hamza_composes_at_light", "preset": "light", "input": "ا\u0654حمد", "expected": "أحمد"},
+    {"name": "light_preserves_alef_variants", "preset": "light", "input": "أإآٱ", "expected": "أإآٱ"},
+    {"name": "light_preserves_taa_marbuta", "preset": "light", "input": "مكتبة", "expected": "مكتبة"},
+
+    {"name": "alef_variants", "preset": "standard", "input": "أإآٱ", "expected": "اااا"},
+    {"name": "alef_madda_word", "preset": "standard", "input": "آمن", "expected": "امن"},
+    {"name": "decomposed_hamza_folds_at_standard", "preset": "standard", "input": "ا\u0654حمد", "expected": "احمد"},
+    {"name": "alef_maqsura", "preset": "standard", "input": "مستشفى", "expected": "مستشفي"},
+    {"name": "taa_marbuta", "preset": "standard", "input": "مكتبة", "expected": "مكتبه"},
+    {"name": "taa_marbuta_merge_case", "preset": "standard", "input": "كُرَة", "expected": "كره"},
+    {"name": "taa_marbuta_override_off", "preset": "standard", "kwargs": {"taa_marbuta": false}, "input": "كُرَة", "expected": "كرة"},
+    {"name": "standard_preserves_hamza_carriers", "preset": "standard", "input": "مؤمن قائل ماء", "expected": "مؤمن قائل ماء"},
+    {"name": "standard_preserves_arabic_digits", "preset": "standard", "input": "صفحة ١٢٣", "expected": "صفحه ١٢٣"},
+    {"name": "vocalized_sentence_standard", "preset": "standard", "input": "ذَهَبَ الطِّفْلُ إِلَى المَدْرَسَةِ", "expected": "ذهب الطفل الي المدرسه"},
+
+    {"name": "hamza_waw", "preset": "aggressive", "input": "مؤمن", "expected": "مومن"},
+    {"name": "hamza_ya", "preset": "aggressive", "input": "قائل", "expected": "قايل"},
+    {"name": "hamza_standalone_dropped", "preset": "aggressive", "input": "ماء", "expected": "ما"},
+    {"name": "digits_arabic_indic", "preset": "aggressive", "input": "١٢٣", "expected": "123"},
+    {"name": "digits_eastern", "preset": "aggressive", "input": "۴۵۶", "expected": "456"},
+    {"name": "hamza_force_on_from_standard", "preset": "standard", "kwargs": {"hamza": true}, "input": "مؤمن", "expected": "مومن"},
+
+    {"name": "empty_string", "preset": "standard", "input": "", "expected": ""},
+    {"name": "ascii_passthrough", "preset": "aggressive", "input": "hello world 123", "expected": "hello world 123"},
+    {"name": "mixed_arabic_latin", "preset": "standard", "input": "ملف report.pdf صفحة ٥", "expected": "ملف report.pdf صفحه ٥"},
+    {"name": "quranic_quote_in_prose", "preset": "standard", "input": "قوله تعالى: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\u06dd", "expected": "قوله تعالي: بسم الله الرحمن الرحيم"}
+  ]
+}
